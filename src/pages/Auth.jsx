@@ -1,0 +1,15 @@
+import { useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+
+export function Login() {
+ const {login}=useAuth(); const nav=useNavigate(); const loc=useLocation(); const [email,setEmail]=useState(""); const [password,setPassword]=useState(""); const [error,setError]=useState("");
+ const submit=e=>{e.preventDefault();if(!email||!password)return setError("Please enter email and password.");login(email);nav(loc.state?.from||"/profile");};
+ return <AuthShell title="Welcome back" subtitle="Sign in to continue shopping."><form onSubmit={submit} className="space-y-4"><label className="block text-sm font-semibold">Email<input className="input mt-2" type="email" value={email} onChange={e=>setEmail(e.target.value)} required/></label><label className="block text-sm font-semibold">Password<input className="input mt-2" type="password" value={password} onChange={e=>setPassword(e.target.value)} required/></label>{error&&<p className="text-sm text-rose-600">{error}</p>}<div className="flex justify-between text-sm"><label><input type="checkbox" className="mr-2"/>Remember me</label><button type="button" className="font-semibold text-indigo-600">Forgot password?</button></div><button className="btn-primary w-full">Login</button><p className="text-center text-sm text-slate-500">New here? <Link className="font-bold text-indigo-600" to="/register">Create an account</Link></p></form></AuthShell>
+}
+export function Register() {
+ const {register}=useAuth(); const nav=useNavigate(); const [form,setForm]=useState({name:"",email:"",password:"",confirm:""}); const [error,setError]=useState("");
+ const submit=e=>{e.preventDefault();if(form.password!==form.confirm)return setError("Passwords do not match.");register(form);nav("/profile");};
+ return <AuthShell title="Create your account" subtitle="Join ShopNest in a few seconds."><form onSubmit={submit} className="space-y-4">{[["name","Full name","text"],["email","Email","email"],["password","Password","password"],["confirm","Confirm password","password"]].map(([key,label,type])=><label key={key} className="block text-sm font-semibold">{label}<input className="input mt-2" type={type} value={form[key]} onChange={e=>setForm({...form,[key]:e.target.value})} required minLength={key.includes("password")||key==="confirm"?6:undefined}/></label>)}{error&&<p className="text-sm text-rose-600">{error}</p>}<button className="btn-primary w-full">Create account</button><p className="text-center text-sm text-slate-500">Already registered? <Link className="font-bold text-indigo-600" to="/login">Login</Link></p></form></AuthShell>
+}
+function AuthShell({title,subtitle,children}){return <main className="container-page flex min-h-[70vh] items-center justify-center py-12"><div className="card w-full max-w-md p-7 sm:p-9"><div className="text-center"><div className="text-2xl font-black text-indigo-600">ShopNest</div><h1 className="mt-5 text-3xl font-black">{title}</h1><p className="mt-2 text-slate-500">{subtitle}</p></div><div className="mt-7">{children}</div></div></main>}
