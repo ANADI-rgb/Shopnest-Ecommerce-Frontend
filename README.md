@@ -4,7 +4,7 @@
 
 ### A modern, responsive, production-style e-commerce web application built with React.js, Vite and Tailwind CSS.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Website-6366f1?style=for-the-badge&logo=vercel)](YOUR_LIVE_DEMO_URL)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20Website-6366f1?style=for-the-badge&logo=vercel)](http://localhost:5173/)
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/ANADI-rgb/Shopnest-Ecommerce-Frontend))
 
 </div>
